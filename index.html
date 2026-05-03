@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Lover - Professional Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* إعدادات الخطوط والألوان الأساسية */
+        @import url("https://fonts.googleapis.com/css?family=Quicksand:wght@300;400;500;600;700&display=swap");
+
+        :root {
+            --gold: #e4b95b;
+            --dark: #1a1a1a;
+            --grey: #777;
+            --bg-light: #fdfdfd;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: "Quicksand", sans-serif; background: #fff; color: #333; overflow-x: hidden; }
+        
+        /* التنسيقات العامة */
+        .container { max-width: 1200px; margin: auto; padding: 0 20px; }
+        .primary-text { color: var(--gold); }
+        .btn { display: inline-block; padding: 12px 35px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: 0.4s; cursor: pointer; }
+        .title { text-align: center; margin-bottom: 60px; }
+        .title h2 { font-size: 2.5rem; text-transform: uppercase; margin-bottom: 15px; position: relative; }
+        .title h2::after { content: ''; display: block; width: 60px; height: 3px; background: var(--gold); margin: 10px auto; }
+
+        /* الهيدر (Header) */
+        header { 
+            height: 100vh; 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1500') center/cover no-repeat fixed;
+            color: #fff; display: flex; flex-direction: column;
+        }
+
+        #navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 80px; }
+        .logo { font-size: 1.8rem; font-weight: 700; letter-spacing: 2px; }
+        nav ul { display: flex; list-style: none; }
+        nav ul li a { color: #fff; text-decoration: none; padding: 10px 20px; font-weight: 600; transition: 0.3s; }
+        nav ul li a:hover { color: var(--gold); }
+
+        .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .hero h1 { font-size: 4.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; }
+        .btn-gold { border: 2px solid var(--gold); color: #fff; }
+        .btn-gold:hover { background: var(--gold); color: #000; }
+
+        /* أقسام الطعام السريعة (Icons) */
+        .food-cats { display: flex; justify-content: center; gap: 30px; padding: 40px 0; background: #f8f8f8; flex-wrap: wrap; }
+        .cat-item { text-align: center; width: 120px; transition: 0.3s; cursor: pointer; }
+        .cat-item i { font-size: 2.5rem; color: var(--gold); margin-bottom: 10px; }
+        .cat-item:hover { transform: translateY(-10px); color: var(--gold); }
+
+        /* المنيو (Menu Grid) */
+        #menu { padding: 100px 0; background: var(--bg-light); }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px; }
+        .menu-card { display: flex; align-items: center; gap: 20px; padding: 20px; background: #fff; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
+        .menu-card:hover { transform: scale(1.03); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .menu-card img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+        .menu-info { flex: 1; }
+        .menu-info h3 { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 1.3rem; }
+        .menu-info p { color: var(--grey); font-size: 0.9rem; }
+
+        /* معرض الصور (Gallery) */
+        #gallery { padding: 80px 0; }
+        .gallery-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+        .gallery-wrap img { width: 100%; height: 250px; object-fit: cover; border-radius: 10px; transition: 0.5s; cursor: pointer; }
+        .gallery-wrap img:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+        /* الفوتر (Footer) */
+        footer { background: var(--dark); color: #fff; padding: 60px 0 30px; text-align: center; }
+        .socials { margin-bottom: 30px; }
+        .socials i { font-size: 1.5rem; margin: 0 15px; transition: 0.3s; cursor: pointer; }
+        .socials i:hover { color: var(--gold); }
+
+        /* متجاوب مع الموبايل */
+        @media (max-width: 768px) {
+            #navbar { flex-direction: column; padding: 20px; }
+            nav ul { margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 2.5rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="home">
+        <nav id="navbar">
+            <div class="logo">FOOD <span class="primary-text">LOVER</span></div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="hero">
+            <h1>Taste The <span class="primary-text">Excellence</span></h1>
+            <p>Deliciously crafted meals for the true food lovers.</p>
+            <a href="#menu" class="btn btn-gold">VIEW FULL MENU</a>
+        </div>
+    </header>
+
+    <div class="food-cats">
+        <div class="cat-item"><i class="fas fa-pizza-slice"></i><p>Pizza</p></div>
+        <div class="cat-item"><i class="fas fa-hamburger"></i><p>Burgers</p></div>
+        <div class="cat-item"><i class="fas fa-utensils"></i><p>Pasta</p></div>
+        <div class="cat-item"><i class="fas fa-ice-cream"></i><p>Desserts</p></div>
+        <div class="cat-item"><i class="fas fa-coffee"></i><p>Drinks</p></div>
+    </div>
+
+    <section id="menu">
+        <div class="container">
+            <div class="title">
+                <h2>Our Special <span class="primary-text">Menu</span></h2>
+                <p>Fresh Ingredients, Amazing Taste</p>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200" alt="Pizza">
+                    <div class="menu-info">
+                        <h3>Supreme Pizza <span class="primary-text">$15.00</span></h3>
+                        <p>Mozzarella, pepperoni, peppers, and olives.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200" alt="Burger">
+                    <div class="menu-info">
+                        <h3>Jumbo Beef Burger <span class="primary-text">$12.00</span></h3>
+                        <p>Double patty with special sauce and cheddar.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?w=200" alt="Pasta">
+                    <div class="menu-info">
+                        <h3>Pasta Alfredo <span class="primary-text">$14.00</span></h3>
+                        <p>Creamy white sauce with grilled chicken.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200" alt="Salad">
+                    <div class="menu-info">
+                        <h3>Fresh Greek Salad <span class="primary-text">$9.00</span></h3>
+                        <p>Organic veggies with feta cheese and oil.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=200" alt="Dessert">
+                    <div class="menu-info">
+                        <h3>Lava Cake <span class="primary-text">$7.00</span></h3>
+                        <p>Hot chocolate cake with vanilla ice cream.</p>
+                    </div>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=200" alt="Drink">
+                    <div class="menu-info">
+                        <h3>Tropical Cocktail <span class="primary-text">$5.00</span></h3>
+                        <p>Mixed fresh fruits with a dash of lime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <div class="title"><h2>Our <span class="primary-text">Gallery</span></h2></div>
+            <div class="gallery-wrap">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500" alt="Food">
+                <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=500" alt="Food">
+                <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500" alt="Food">
+                <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=500" alt="Food">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-twitter"></i>
+            </div>
+            <p>&copy; 2026 Food Lover Restaurant | Designed with ❤️ for Food Lovers</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #555;">Mansoura, Egypt - All Rights Reserved</p>
+        </div>
+    </footer>
+
+</body>
+</html>
